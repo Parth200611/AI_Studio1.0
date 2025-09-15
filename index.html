@@ -1,0 +1,113 @@
+You said:
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI STUDIO</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Topbar -->
+  <header class="topbar">
+    <div class="logo">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+           xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 12a8 8 0 1116 0v4.5a2.5 2.5 0 01-5 0V12a3 3 0 00-6 0v4.5a2.5 2.5 0 01-5 0V12z"
+              stroke="white" stroke-width="1.3"/>
+      </svg>
+    </div>
+    <div class="brand">AI STUDIO</div>
+  </header>
+
+  <section id="welcome-screen" class="welcome-screen">
+  <div class="welcome-left">
+    <h1>
+      Welcome to <span class="gradient-text">AI STUDIO</span>
+    </h1>
+    <p class="tagline">Your personal AI companion to assist, learn & create with you.</p>
+
+    <div class="about-card">
+      <h3>About Us</h3>
+      <p>
+        AI Studio brings the power of Generative AI to your fingertips.
+        Whether you want to learn, explore or build something new,
+        our chatbot is here to guide you every step of the way.
+      </p>
+    </div>
+
+    <button id="tryBtn" class="cta-btn">🚀 Try Now</button>
+     <button id="loginBtn" class="cta-btn secondary">🔑 Login</button>
+  </div>
+
+  <div class="welcome-right">
+    <div class="robot-orb">
+      <div class="robot">
+        <div class="antenna"></div>
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+        </div>
+        <div class="body"></div>
+      </div>
+    </div>
+    <p class="robot-caption">👋 Hello, nice to meet you!</p>
+  </div>
+</section>
+
+  <!-- ===== Chat Section (hidden at start) ===== -->
+  <main id="chat-section" class="wrap hidden">
+    <section id="chat" class="chat" aria-live="polite">
+      <div id="messages" class="messages" role="log"></div>
+    </section>
+
+    <!-- Composer -->
+    <div class="composer-wrap">
+      <form id="composer" class="composer" autocomplete="off">
+        <textarea id="prompt" placeholder="Ask anything…" rows="1"></textarea>
+        <button type="submit" class="send" id="sendBtn">
+          <span>Send</span>
+        </button>
+      </form>
+    </div>
+  </main>
+
+  <script src="app.js"></script>
+  <script>
+   // Toggle from Welcome → Chat
+document.getElementById('tryBtn').addEventListener('click', () => {
+  const welcome = document.getElementById('welcome-screen');
+  welcome.classList.add('hidden');
+  setTimeout(() => {
+    welcome.style.display = 'none';
+    document.getElementById('chat-section').classList.remove('hidden');
+  }, 600); // matches CSS transition duration
+});
+
+document.getElementById('loginBtn').addEventListener('click', () => {
+  window.location.href = "login.html";
+});
+
+
+    // Redirect to Login Page
+    document.getElementById('loginBtn').addEventListener('click', () => {
+      window.location.href = "login.html";
+    });
+  </script>
+
+  <script>
+// ===== Show Chat if URL hash is #chat-section =====
+window.addEventListener('DOMContentLoaded', () => {
+  const hash = window.location.hash;
+  const welcome = document.getElementById('welcome-screen');
+  const chat = document.getElementById('chat-section');
+
+  if (hash === '#chat-section') {
+    if (welcome) welcome.style.display = 'none';
+    if (chat) chat.classList.remove('hidden');
+  }
+});
+</script>
+
+</body>
+</html>
